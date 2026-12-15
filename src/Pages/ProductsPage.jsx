@@ -83,7 +83,6 @@ function ProductsPage() {
             </div>
             <div className="row">
               {sortedProducts.map((product) => {
-                // console.log(product.category)
                 if (
                   search !== "All" &&
                   product.category.toLowerCase() !== search.toLowerCase()

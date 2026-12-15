@@ -9,10 +9,7 @@ function ProductsProvider({ children }) {
   useEffect(() => {
     const getProducts = async () => {
       try {
-        const response = await axiosAPI.get("/products");
-        // console.log("API Response:", response.data);
-// console.log("Products Array:", response.data.products);
-        setProducts(response.data.products);
+        const response = await axiosAPI.get("/products");     setProducts(response.data.products);
       } catch (error) {
         setError(error.message || "Something went wrong");
       } finally {

@@ -1,0 +1,16 @@
+:root {
+  --zay-green: #59ab6e;
+  --zay-green-dark: #4a965e;
+}
+
+.zay-text {
+  color: var(--zay-green) !important;
+}
+
+.zay-bg {
+  background-color: var(--zay-green) !important;
+}
+
+.zay-bg:hover {
+  background-color: var(--zay-green-dark) !important;
+}
