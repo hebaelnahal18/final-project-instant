@@ -1,6 +1,6 @@
-import { NavLink } from 'react-router'
-
+import { useNavigate } from "react-router";
 function NotFoundPage() {
+  const navigate=useNavigate();
   return (
     <div className="container-fluid min-vh-100 d-flex justify-content-center align-items-center bg-light">
       <div className="text-center">
@@ -18,13 +18,13 @@ function NotFoundPage() {
           or has been moved.
         </p>
 
-        <NavLink
-          to="/"
+        <button 
+          onClick={()=>navigate('/',{replace:true})}
           className="btn zay-bg text-white px-4 py-2 rounded-3 fw-semibold"
         >
           <i className="fa-solid fa-house me-2"></i>
           Back to Home
-        </NavLink>
+        </button>
 
       </div>
     </div>

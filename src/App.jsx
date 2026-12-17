@@ -10,24 +10,35 @@ import ProductsPage from "./Pages/ProductsPage";
 import CartPage from "./Pages/CartPage";
 import ProductDetails from "./Products/ProductsDetailes";
 import FavoritesProduct from "./Pages/FavoritesProduct";
+import { Toaster } from "react-hot-toast";
+import usePageTitle from "./Hooks/usePageTitle";
+import ReviewPage from "./Pages/ReviewPage";
 function App() {
+  usePageTitle();
   return (
     <>
       <TopNavbar />
       <Navbar />
 
-
+      <Toaster
+        position="top-center"
+        reverseOrder={false}
+        toastOptions={{
+          duration: 3000,
+        }}
+      />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/products" element={<ProductsPage />} />
-         <Route path="/productDetails/:id" element={<ProductDetails />} />
+        <Route path="/review" element={<ReviewPage />} />
+        <Route path="/productDetails/:id" element={<ProductDetails />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/cart" element={<CartPage />} />
-        <Route path='/favorit' element={<FavoritesProduct/>}/>
+        <Route path="/favorit" element={<FavoritesProduct />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
-      
+
       <Footer />
     </>
   );

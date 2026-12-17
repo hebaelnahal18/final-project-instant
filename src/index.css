@@ -14,3 +14,13 @@
 .zay-bg:hover {
   background-color: var(--zay-green-dark) !important;
 }
+
+.product-details-img {
+  height: 288px;
+  object-fit: contain;
+  transition: transform 0.5s ease;
+}
+
+.product-details-img:hover {
+  transform: scale(1.1);
+}

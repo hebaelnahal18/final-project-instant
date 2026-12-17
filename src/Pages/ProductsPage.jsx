@@ -5,12 +5,13 @@ import { NavLink } from "react-router";
 import { useCart } from "react-use-cart";
 import { useState } from "react";
 import { useFavorites } from "../Hooks/FavoritesProvider";
+import toast from "react-hot-toast";
 function ProductsPage() {
   const { addItem } = useCart();
   const { products, loading, error } = useProducts();
   const [search, setSearch] = useState("All");
   const [sort, setSort] = useState("Featured");
-  const {  favorites ,toggleFavorite} = useFavorites();
+  const { favorites, toggleFavorite } = useFavorites();
   const handleSort = (event) => {
     setSort(event.target.value);
   };
@@ -27,6 +28,7 @@ function ProductsPage() {
 
     return 0;
   });
+  
   return (
     <>
       {loading && <Loading />}
@@ -107,7 +109,21 @@ function ProductsPage() {
                               <span
                                 className="btn btn-success text-white"
                                 onClick={() => {
+                                  const isFavorite = favorites.some(
+                                    (item) => item.id === product.id,
+                                  );
+
                                   toggleFavorite(product);
+
+                                  if (isFavorite) {
+                                    toast.error(
+                                      "Product removed from Favorites!",
+                                    );
+                                  } else {
+                                    toast.success(
+                                      "Product added to Favorites!",
+                                    );
+                                  }
                                 }}
                               >
                                 <i
@@ -132,7 +148,10 @@ function ProductsPage() {
                             <li>
                               <span
                                 className="btn btn-success text-white mt-2"
-                                onClick={() => addItem(product)}
+                                onClick={() => {
+                                  addItem(product);
+                                  toast.success("Product added to cart!");
+                                }}
                               >
                                 <i className="fas fa-cart-plus" />
                               </span>
