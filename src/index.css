@@ -24,3 +24,12 @@
 .product-details-img:hover {
   transform: scale(1.1);
 }
+.pagination .page-item .page-link{
+  color:var(--zay-green);
+
+}
+.pagination .page-item.active .page-link {
+  background-color: var(--zay-green) !important;
+  border-color: var(--zay-green) !important;
+  color: #fff !important;
+}
