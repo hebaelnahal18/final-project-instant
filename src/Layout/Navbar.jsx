@@ -72,7 +72,7 @@ function Navbar() {
 
             <li className="nav-item">
               <NavLink className="nav-link" style={navStyle} to="/products">
-                Shop
+                Products
               </NavLink>
             </li>
 

@@ -1,11 +1,17 @@
 import { NavLink, useParams } from "react-router";
 import { useProducts } from "../Hooks/ProductsProvider";
+import { useFavorites } from "../Hooks/FavoritesProvider";
 import Loading from "../Pages/Loading";
 import Error from "../Pages/Error";
+import toast from "react-hot-toast";
+import { useCart } from "react-use-cart";
+import ProductsCard from "../Components/ProductsCard";
 
 function ProductDetails() {
   const { id } = useParams();
+  const { addItem } = useCart();
   const { products, loading, error } = useProducts();
+  const { favorites, toggleFavorite } = useFavorites();
 
   const product = products.find((item) => item.id === Number(id));
   const relatedProducts = product
@@ -13,6 +19,9 @@ function ProductDetails() {
         (p) => p.category === product.category && p.id !== product.id,
       )
     : [];
+  const isFavorites = product
+    ? favorites.some((item) => item.id === product.id)
+    : false;
   return (
     <div key={id}>
       {loading && <Loading />}
@@ -92,12 +101,46 @@ function ProductDetails() {
                         </span>{" "}
                         {product.availabilityStatus}
                       </p>
+                      <div className="d-flex align-items-center gap-2 mt-4">
+                        <button
+                          className="btn btn-success rounded-3 py-3 fw-semibold flex-grow-1"
+                          onClick={() => {
+                            addItem(product);
+                            toast.success("Product added to cart!");
+                          }}
+                        >
+                          <i className="fas fa-shopping-cart me-2" />
+                          Add to Cart
+                        </button>
+
+                        <button
+                          className="btn btn-light  rounded-circle d-flex align-items-center justify-content-center"
+                          style={{ width: "55px", height: "55px" }}
+                          onClick={() => {
+                            toggleFavorite(product);
+
+                            if (isFavorites) {
+                              toast.error("Product removed from Favorites!");
+                            } else {
+                              toast.success("Product added to Favorites!");
+                            }
+                          }}
+                        >
+                          <i
+                            className={`${
+                              isFavorites ? "fas" : "far"
+                            } fa-heart ${
+                              isFavorites ? "text-danger" : "text-secondary"
+                            } fs-5`}
+                          />
+                        </button>
+                      </div>
                     </div>
 
                     {/* Back Button */}
                     <NavLink
                       to="/products"
-                      className="btn btn-success rounded-pill mt-3 px-4 py-3 fw-semibold"
+                      className="btn btn-success rounded-pill mt-4 px-5 py-3 fw-semibold d-inline-block"
                     >
                       ← Back to Products
                     </NavLink>
@@ -121,29 +164,7 @@ function ProductDetails() {
                       className="col-12 col-sm-6 col-md-4 col-lg-3"
                       key={relatedProduct.id}
                     >
-                      <div className="card rounded-4 mb-4 product-wap ">
-                        <div className="card rounded-0">
-                          <img
-                            className="card-img rounded-0 img-fluid"
-                            src={relatedProduct.thumbnail}
-                            alt={relatedProduct.title}
-                          />
-                        </div>
-                        <div className="card-body d-flex flex-column align-items-start p-3">
-                          <span className="badge bg-success text-white rounded-pill mb-2">
-                            {relatedProduct.category}
-                          </span>
-                          <NavLink
-                            to={`/productDetails/${relatedProduct.id}`}
-                            className="h3 text-decoration-none fw-bold"
-                          >
-                            {relatedProduct.title}
-                          </NavLink>
-                          <h6 className="fw-bold text-success mb-1 mt-2">
-                            ${relatedProduct.price}
-                          </h6>
-                        </div>
-                      </div>
+                      <ProductsCard product={relatedProduct} />
                     </div>
                   );
                 })

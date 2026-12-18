@@ -6,7 +6,7 @@ function usePageTitle() {
   useEffect(() => {
     const titles = {
       "/": "Zay Shop eCommerce",
-      "/products": "Shop | Zay Shop eCommerce",
+      "/products": "Products | Zay Shop eCommerce",
       "/contact": "Contact | Zay Shop eCommerce",
       "/cart": "Shopping Cart | Zay Shop eCommerce",
       "/favorit": "Favorites | Zay Shop eCommerce",

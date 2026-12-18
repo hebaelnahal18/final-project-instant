@@ -2,21 +2,29 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 const FavoritesContext = createContext();
 function FavoritesProvider({ children }) {
-  const [favorites, setFavorites] = useState(
-  ()=>{
-    return JSON.parse(localStorage.getItem('favorites'))||[]
-  }  );
-  useEffect(() => {
-  localStorage.setItem("favorites", JSON.stringify(favorites));
+  const [favorites, setFavorites] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("favorites")) || [];
+    } catch (error) {
+        console.error("Failed to load favorites:", error);
+  return [];
+    }
+  });
+useEffect(() => {
+  try {
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+  } catch (error) {
+    console.error("Failed to save favorites:", error);
+  }
 }, [favorites]);
   const toggleFavorite = (product) => {
     setFavorites((prev) => {
       const isExist = prev.some((item) => item.id === product.id);
       if (isExist) {
-         return prev.filter((item) => item.id !== product.id);;
+        return prev.filter((item) => item.id !== product.id);
       }
       return [...prev, product];
-    });
+    })
   };
   const removeFromFavorit = (id) => {
     setFavorites((prev) =>
@@ -26,11 +34,11 @@ function FavoritesProvider({ children }) {
     );
   };
   const clearFavorites = () => {
-  setFavorites([]);
-};
+    setFavorites([]);
+  };
   return (
     <FavoritesContext.Provider
-      value={{ favorites, toggleFavorite, removeFromFavorit,clearFavorites }}
+      value={{ favorites, toggleFavorite, removeFromFavorit, clearFavorites }}
     >
       {children}
     </FavoritesContext.Provider>

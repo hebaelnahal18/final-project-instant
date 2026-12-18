@@ -1,14 +1,12 @@
 import { NavLink } from "react-router";
 import { useFavorites } from "../Hooks/FavoritesProvider";
-import { useCart } from "react-use-cart";
 import { useState } from "react";
 import ConfirmModal from "../Components/ConfirmModel";
+import ProductsCard from "../Components/ProductsCard";
 
 function FavoritesProduct() {
-  const { addItem } = useCart();
   const [showModal, setShowModal] = useState(false);
-  const { favorites, removeFromFavorit, clearFavorites } = useFavorites();
-
+  const { favorites, clearFavorites } = useFavorites();
   return (
     <>
       {favorites.length === 0 && (
@@ -47,59 +45,7 @@ function FavoritesProduct() {
                 className="col-12 col-sm-6 col-md-4 col-lg-3"
                 key={product.id}
               >
-                <div className="card rounded-4 mb-4 product-wap rounded-0">
-                  <div className="card rounded-0">
-                    <img
-                      className="card-img rounded-0 img-fluid"
-                      src={product.thumbnail}
-                      alt={product.title}
-                    />
-                    <div className="card-img-overlay rounded-0 product-overlay d-flex align-items-center justify-content-center">
-                      <ul className="list-unstyled">
-                        <li>
-                          <span
-                            className="btn btn-success text-white"
-                            onClick={() => {
-                              removeFromFavorit(product.id);
-                            }}
-                          >
-                            <i className="fas fa-heart text-danger" />
-                          </span>
-                        </li>
-                        <li>
-                          <NavLink
-                            className="btn btn-success text-white mt-2"
-                            to={`/productDetails/${product.id}`}
-                          >
-                            <i className="far fa-eye" />
-                          </NavLink>
-                        </li>
-                        <li>
-                          <span
-                            className="btn btn-success text-white mt-2"
-                            onClick={() => addItem(product)}
-                          >
-                            <i className="fas fa-cart-plus" />
-                          </span>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                  <div className="card-body d-flex flex-column align-items-start p-3">
-                    <span className="badge bg-success text-white rounded-pill mb-2">
-                      {product.category}
-                    </span>
-                    <NavLink
-                      to={`/productDetails/${product.id}`}
-                      className="h3 text-decoration-none fw-bold"
-                    >
-                      {product.title}
-                    </NavLink>
-                    <h6 className="fw-bold text-success mb-1 mt-2">
-                      ${product.price}
-                    </h6>
-                  </div>
-                </div>
+<ProductsCard product={product}/>
               </div>
             );
           })}

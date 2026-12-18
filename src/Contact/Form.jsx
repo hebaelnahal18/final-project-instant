@@ -8,7 +8,7 @@ function Form() {
     <form className="col-md-9 m-auto" method="post" role="form">
       <div className="row">
         <div className="form-group col-md-6 mb-3">
-          <label htmlFor="inputname">Name</label>
+          <label htmlFor="name">Name</label>
           <input
             type="text"
             className="form-control mt-1"
@@ -18,7 +18,7 @@ function Form() {
           />
         </div>
         <div className="form-group col-md-6 mb-3">
-          <label htmlFor="inputemail">Email</label>
+          <label htmlFor="email">Email</label>
           <input
             type="email"
             className="form-control mt-1"
@@ -29,7 +29,7 @@ function Form() {
         </div>
       </div>
       <div className="mb-3">
-        <label htmlFor="inputsubject">Subject</label>
+        <label htmlFor="subject">Subject</label>
         <input
           type="text"
           className="form-control mt-1"
@@ -39,7 +39,7 @@ function Form() {
         />
       </div>
       <div className="mb-3">
-        <label htmlFor="inputmessage">Message</label>
+        <label htmlFor="message">Message</label>
         <textarea
           className="form-control mt-1"
           id="message"

@@ -19,7 +19,7 @@ function FeaturedProduct() {
         <div className="card h-100">
           <a href="shop-single.html">
             <img
-              src="./assets/img/feature_prod_01.jpg"
+              src="/assets/img/feature_prod_01.jpg"
               className="card-img-top"
               alt="..."
             />
@@ -87,7 +87,7 @@ function FeaturedProduct() {
         <div className="card h-100">
           <a href="shop-single.html">
             <img
-              src="./assets/img/feature_prod_03.jpg"
+              src="/assets/img/feature_prod_03.jpg"
               className="card-img-top"
               alt="..."
             />
