@@ -2,6 +2,7 @@ import { useState } from "react";
 import { NavLink } from "react-router";
 import { useCart } from "react-use-cart";
 import toast from "react-hot-toast";
+import EmptyCart from "../Components/EmptyCart";
 
 const initialForm = {
   fullName: "",
@@ -20,9 +21,9 @@ function validate(values) {
   if (!/^\S+@\S+\.\S+$/.test(values.email.trim())) {
     errors.email = "Please enter a valid email address";
   }
-  if (!/^[0-9+\s-]{8,15}$/.test(values.phone.trim())) {
-    errors.phone = "Please enter a valid phone number";
-  }
+if (!/^[0-9+\s-]{8,15}$/.test(values.phone.trim())) {
+  errors.phone = "Please enter a valid Phone number";
+}
   if (values.address.trim().length < 5) {
     errors.address = "Please enter your full address";
   }
@@ -32,7 +33,15 @@ function validate(values) {
   return errors;
 }
 
-function Field({ label, name, type = "text", value, error, onChange, className = "" }) {
+function Field({
+  label,
+  name,
+  type = "text",
+  value,
+  error,
+  onChange,
+  className = "",
+}) {
   return (
     <div className={`mb-3 ${className}`}>
       <label htmlFor={name} className="form-label fw-semibold">
@@ -56,7 +65,7 @@ function CheckoutPage() {
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
   const [order, setOrder] = useState(null);
-  
+
   // Coupon States
   const [coupon, setCoupon] = useState("");
   const [discount, setDiscount] = useState(0);
@@ -73,14 +82,15 @@ function CheckoutPage() {
     if (code === "ENG") {
       setDiscount(10);
       setCouponMessage("Coupon applied successfully! 🎉");
-    } 
-    else if (code === "HEBA") {
+      toast.success("10% discount applied!");
+    } else if (code === "HEBA") {
       setDiscount(20);
       setCouponMessage("Coupon applied successfully! 🎉");
-    } 
-    else {
+      toast.success("20% discount applied!");
+    } else {
       setDiscount(0);
       setCouponMessage("Invalid coupon code!");
+       toast.error("Invalid coupon code!");
     }
   }
 
@@ -96,7 +106,6 @@ function CheckoutPage() {
     setCoupon(e.target.value);
     setCouponMessage("");
   }
-
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -127,20 +136,24 @@ function CheckoutPage() {
         quantity,
         thumbnail,
       })),
-      total: cartTotal,
+      total: finalTotal,
+      discount,
+      couponCode: discount > 0 ? coupon.trim().toUpperCase() : null,
     };
 
     try {
-      const saved = JSON.parse(localStorage.getItem("orders"));
+      const saved = JSON.parse(localStorage.getItem("orders") || "[]");
       const orders = Array.isArray(saved) ? saved : [];
+
       localStorage.setItem("orders", JSON.stringify([newOrder, ...orders]));
+
+      setOrder(newOrder);
+      emptyCart();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (error) {
       console.error("Failed to save order:", error);
+      toast.error("Something went wrong. Please try again.");
     }
-
-    setOrder(newOrder);
-    emptyCart();
-    window.scrollTo({ top: 0 });
   };
 
   // Success screen
@@ -153,11 +166,13 @@ function CheckoutPage() {
           Your order number is <strong>{order.id}</strong>
         </p>
         <p className="text-secondary mb-4">
-          Total: <strong>${order.total.toFixed(2)}</strong> ·{" "}
-          {order.payment === "cod" ? "" : ""}
-          We will contact you on {order.customer.phone}
+          Total: <strong>${order.total.toFixed(2)}</strong> · We will contact
+          you on {order.customer.phone}
         </p>
-        <NavLink to="/products" className="btn btn-success rounded-pill px-5 py-3">
+        <NavLink
+          to="/products"
+          className="btn btn-success rounded-pill px-5 py-3"
+        >
           Continue Shopping
         </NavLink>
       </div>
@@ -166,15 +181,7 @@ function CheckoutPage() {
 
   // Empty cart
   if (isEmpty) {
-    return (
-      <div className="container py-5 text-center min-vh-100">
-        <i className="fa-solid fa-cart-shopping fa-4x text-secondary mb-3"></i>
-        <h3 className="fw-bold mb-3">Your cart is empty</h3>
-        <NavLink to="/products" className="btn btn-success rounded-pill px-4">
-          Start Shopping
-        </NavLink>
-      </div>
-    );
+    return <EmptyCart />;
   }
 
   return (
@@ -298,83 +305,79 @@ function CheckoutPage() {
                 <span className="text-secondary">Subtotal</span>
                 <span>${cartTotal.toFixed(2)}</span>
               </div>
-                          <div className="mb-4">
-              <label className="form-label fw-semibold">
-                Have a coupon?
-              </label>
+              <div className="mb-4">
+                <label className="form-label fw-semibold">Have a coupon?</label>
 
-              <div className="input-group">
-                <input
-                  type="text"
-                  className="form-control"
-                  placeholder="Enter coupon code"
-                  value={coupon}
-                  onChange={handleCouponChange}
-                  disabled={discount > 0}
-                />
+                <div className="input-group">
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Enter coupon code"
+                    value={coupon}
+                    onChange={handleCouponChange}
+                    disabled={discount > 0}
+                  />
 
-                {discount > 0 ? (
-                  <button
-                    className="btn btn-outline-danger"
-                    onClick={removeCoupon}
+                  {discount > 0 ? (
+                    <button
+                      className="btn btn-outline-danger"
+                      onClick={removeCoupon}
+                      type="button"
+                    >
+                      Remove
+                    </button>
+                  ) : (
+                    <button
+                      className="btn btn-success"
+                      onClick={applyCoupon}
+                      disabled={!coupon.trim()}
+                      type="button"
+                    >
+                      Apply
+                    </button>
+                  )}
+                </div>
+
+                {couponMessage && (
+                  <small
+                    className={`d-block mt-2 ${
+                      discount > 0 ? "text-success" : "text-danger"
+                    }`}
                   >
-                    Remove
-                  </button>
-                ) : (
-                  <button
-                    className="btn btn-success"
-                    onClick={applyCoupon}
-                    disabled={!coupon.trim()}
-                  >
-                    Apply
-                  </button>
+                    {couponMessage}
+                  </small>
                 )}
               </div>
-
-              {couponMessage && (
-                <small
-                  className={`d-block mt-2 ${
-                    discount > 0
-                      ? "text-success"
-                      : "text-danger"
-                  }`}
-                >
-                  {couponMessage}
-                </small>
-              )}
-            </div>
 
               <div className="d-flex justify-content-between mb-2">
                 <span className="text-secondary">Shipping</span>
                 <span className="text-success fw-semibold">Free</span>
               </div>
-                          {discount > 0 && (
-              <div className="d-flex justify-content-between mb-3">
-                <span className="text-success">
-                  Discount ({discount}%)
-                </span>
+              {discount > 0 && (
+                <div className="d-flex justify-content-between mb-3">
+                  <span className="text-success">Discount ({discount}%)</span>
 
-                <span className="text-success fw-semibold">
-                  -${discountAmount.toFixed(2)}
+                  <span className="text-success fw-semibold">
+                    -${discountAmount.toFixed(2)}
+                  </span>
+                </div>
+              )}
+              <hr />
+              <div className="d-flex justify-content-between align-items-center mb-4">
+                <span className="fw-bold">Total</span>
+
+                <span className="cart-grand-total">
+                  ${finalTotal.toFixed(2)}
                 </span>
               </div>
-            )}
-              <hr />
-            <div className="d-flex justify-content-between align-items-center mb-4">
-              <span className="fw-bold">Total</span>
 
-              <span className="cart-grand-total">
-                ${finalTotal.toFixed(2)}
-              </span>
-            </div>
-
-              <button type="submit" className="btn btn-success w-100 rounded-pill py-3 fw-semibold">
+              <button
+                type="submit"
+                className="btn btn-success w-100 rounded-pill py-3 fw-semibold"
+              >
                 Place Order
               </button>
-              <NavLink
-                to="/cart"
-                className="btn btn-link w-100 mt-2 zay-text"
-              >
+              <NavLink to="/cart" className="btn btn-link w-100 mt-2 zay-text">
                 ← Back to cart
               </NavLink>
             </div>

@@ -3,6 +3,7 @@ import { useCart } from "react-use-cart";
 import "../Styles/Cart.css";
 import { useState } from "react";
 import ConfirmModal from "../Components/ConfirmModel";
+import EmptyCart from "../Components/EmptyCart";
 
 function CartPage() {
   const [showModal, setShowModal] = useState(false);
@@ -19,24 +20,9 @@ function CartPage() {
   } = useCart();
 
   if (isEmpty) {
-    return (
-      <div className="container min-vh-100 d-flex justify-content-center align-items-center cart-page">
-        <div className="text-center py-5">
-          <i className="fa-solid fa-cart-shopping cart-empty-icon"></i>
-
-          <h3 className="fw-bold mb-3">Your Cart is Empty!</h3>
-
-          <p className="text-secondary mb-4">
-            Looks like you haven't added anything to your cart yet.
-          </p>
-
-          <NavLink to="/products" className="cart-shop-btn zay-text">
-          <i className="fa-solid fa-arrow-left ms-2"></i>
-            Start Shopping
-          </NavLink>
-        </div>
-      </div>
-    );
+   return(
+    <EmptyCart/>
+   )
   }
 
   return (
@@ -142,7 +128,7 @@ function CartPage() {
           {/* Continue Shopping */}
           <NavLink
             to="/products"
-            className="btn btn-outline-success rounded-pill px-4 py-2 mt-4 fw-semibold"
+            className="zay-text mt-4 fw-semibold"
           >
             <i className="fa-solid fa-arrow-left me-2"></i>
             Continue Shopping

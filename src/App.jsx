@@ -1,19 +1,21 @@
 import { Route, Routes } from "react-router";
-import HomePage from "./Pages/HomePage";
-import TopNavbar from "./Layout/TopNavbar";
-import Navbar from "./Layout/Navbar";
-import Footer from "./Layout/Footer";
-import NotFoundPage from "./Pages/NotFoundPage";
-import AboutPage from "./Pages/AboutPage";
-import ContactPage from "./Pages/ContactPage";
-import ProductsPage from "./Pages/ProductsPage";
-import CartPage from "./Pages/CartPage";
-import ProductDetails from "./Products/ProductsDetailes";
-import FavoritesProduct from "./Pages/FavoritesProduct";
+const HomePage =lazy(()=>import('./Pages/HomePage'));
+import TopNavbar from './Layout/TopNavbar'
+import Navbar from './Layout/Navbar'
+import Footer from './Layout/Footer'
+import usePageTitle from './Hooks/usePageTitle'
+const NotFoundPage =lazy(()=>import("./Pages/NotFoundPage")) ;
+const AboutPage =lazy(()=>import("./Pages/AboutPage")) ;
+const ContactPage =lazy(()=>import("./Pages/ContactPage")) ;
+const ProductsPage =lazy(()=>import("./Pages/ProductsPage")) ;
+const CartPage =lazy(()=>import("./Pages/CartPage"));
+const ProductDetails =lazy(()=>import("./Products/ProductsDetailes"));
+const FavoritesProduct =lazy(()=>import("./Pages/FavoritesProduct"));
+
+const ReviewPage =lazy(()=>import( "./Pages/ReviewPage"));
+const CheckoutPage =lazy(()=>import("./Pages/CheackoutPage")) ;
 import { Toaster } from "react-hot-toast";
-import usePageTitle from "./Hooks/usePageTitle";
-import ReviewPage from "./Pages/ReviewPage";
-import CheckoutPage from "./Pages/CheackoutPage";
+import { lazy, Suspense } from "react";
 function App() {
   usePageTitle();
   return (
@@ -28,6 +30,11 @@ function App() {
           duration: 3000,
         }}
       />
+      <Suspense fallback={
+        <>
+        <div className="text-center p-5">Loading...</div>
+        </>
+      }>   
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
@@ -40,6 +47,7 @@ function App() {
         <Route path="/checkout" element={<CheckoutPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      </Suspense>
 
       <Footer />
     </>

@@ -1,29 +1,27 @@
-
-
 function AboutUs() {
   return (
     <div>
       <section className="bg-success py-5">
-  <div className="container">
-    <div className="row align-items-center py-5">
-      <div className="col-md-8 text-white">
-        <h1>About Us</h1>
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
-          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
-          minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-          aliquip ex ea commodo consequat.
-        </p>
-      </div>
-      <div className="col-md-4">
-        <img src="assets/img/about-hero.svg" alt="About Hero" />
-      </div>
+        <div className="container">
+          <div className="row align-items-center py-5">
+            <div className="col-md-8 text-white">
+              <h1>About Us</h1>
+              <p>
+                Welcome to Zay Shop, your one-stop online store for beauty,
+                fragrances, furniture and groceries. We bring quality products
+                from trusted brands together in one place, so you can find what
+                you need quickly and shop with confidence. Browse by category,
+                save your favorites, and check out in a few simple steps.
+              </p>
+            </div>
+            <div className="col-md-4">
+              <img src="assets/img/about-hero.svg" alt="About Hero" />
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
-  </div>
-</section>
-
-    </div>
-  )
+  );
 }
 
-export default AboutUs
+export default AboutUs;

@@ -11,9 +11,9 @@ function TopNavbar() {
               <i className="fa fa-envelope mx-2" />
               <a
                 className="navbar-sm-brand text-light text-decoration-none"
-                href="mailto:info@company.com"
+                href="mailto:hebajehadelnahal@gmail.com"
               >
-                info@company.com
+                hebajehadelnahal@gmail.com
               </a>
               <i className="fa fa-phone mx-2" />
               <a

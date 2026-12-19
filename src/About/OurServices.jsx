@@ -8,8 +8,8 @@ function OurServices() {
     <div className="col-lg-6 m-auto">
       <h1 className="h1">Our Services</h1>
       <p>
-        Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
-        Lorem ipsum dolor sit amet.
+  We make shopping simple from the first click to your doorstep, with fast
+  delivery, easy returns and support whenever you need it.
       </p>
     </div>
   </div>
