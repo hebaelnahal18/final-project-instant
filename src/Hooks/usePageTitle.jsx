@@ -12,6 +12,7 @@ function usePageTitle() {
       "/favorit": "Favorites | Zay Shop eCommerce",
       "/about": "About Us | Zay Shop eCommerce",
       '/review':"Reviews | Zay Shop eCommerce",
+      '/checkout':"Checkout | Zay Shop eCommerce",
       
     };
     if (location.pathname.startsWith("/productDetails/")) {

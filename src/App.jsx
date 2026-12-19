@@ -13,6 +13,7 @@ import FavoritesProduct from "./Pages/FavoritesProduct";
 import { Toaster } from "react-hot-toast";
 import usePageTitle from "./Hooks/usePageTitle";
 import ReviewPage from "./Pages/ReviewPage";
+import CheckoutPage from "./Pages/CheackoutPage";
 function App() {
   usePageTitle();
   return (
@@ -36,6 +37,7 @@ function App() {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/cart" element={<CartPage />} />
         <Route path="/favorit" element={<FavoritesProduct />} />
+        <Route path="/checkout" element={<CheckoutPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
 

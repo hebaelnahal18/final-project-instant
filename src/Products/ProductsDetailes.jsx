@@ -6,6 +6,7 @@ import Error from "../Pages/Error";
 import toast from "react-hot-toast";
 import { useCart } from "react-use-cart";
 import ProductsCard from "../Components/ProductsCard";
+import ProductGallery from "./ProductGallery";
 
 function ProductDetails() {
   const { id } = useParams();
@@ -44,10 +45,13 @@ function ProductDetails() {
                 <div className="row g-4 p-4 p-md-5 align-items-center">
                   {/* Product Image */}
                   <div className="col-12 col-md-6 text-center">
-                    <img
-                      src={product.thumbnail}
-                      alt={product.title}
-                      className="img-fluid product-details-img"
+                    <ProductGallery
+                      images={
+                        product.images?.length
+                          ? product.images
+                          : [product.thumbnail]
+                      }
+                      title={product.title}
                     />
                   </div>
 
@@ -140,7 +144,7 @@ function ProductDetails() {
                     {/* Back Button */}
                     <NavLink
                       to="/products"
-                      className="btn btn-success rounded-pill mt-4 px-5 py-3 fw-semibold d-inline-block"
+                      className="mt-4 px-5 py-3 fw-semibold zay-text"
                     >
                       ← Back to Products
                     </NavLink>

@@ -26,6 +26,7 @@
 }
 .pagination .page-item .page-link{
   color:var(--zay-green);
+  background-color: white;
 
 }
 .pagination .page-item.active .page-link {

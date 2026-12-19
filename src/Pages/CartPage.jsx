@@ -5,7 +5,8 @@ import { useState } from "react";
 import ConfirmModal from "../Components/ConfirmModel";
 
 function CartPage() {
-  const [showModal,setShowModal]=useState(false);
+  const [showModal, setShowModal] = useState(false);
+
   const {
     items,
     updateItemQuantity,
@@ -29,16 +30,18 @@ function CartPage() {
             Looks like you haven't added anything to your cart yet.
           </p>
 
-          <NavLink to="/products" className="cart-shop-btn">
+          <NavLink to="/products" className="cart-shop-btn zay-text">
+          <i className="fa-solid fa-arrow-left ms-2"></i>
             Start Shopping
-            <i className="fa-solid fa-arrow-right ms-2"></i>
           </NavLink>
         </div>
       </div>
     );
   }
+
   return (
     <div className="container py-5 min-vh-100 cart-page">
+      {/* Page Heading */}
       <div className="mb-5">
         <h1 className="fw-bold text-dark mb-2">Shopping Cart</h1>
 
@@ -48,15 +51,14 @@ function CartPage() {
       </div>
 
       <div className="row g-4">
+        {/* Cart Items */}
         <div className="col-lg-8">
           <div className="cart-items-box">
             <div className="d-flex justify-content-between align-items-center mb-4">
               <h5 className="fw-bold mb-0">Cart Items</h5>
 
               <button
-                onClick={()=>{
-                  setShowModal(true)
-                }}
+                onClick={() => setShowModal(true)}
                 className="btn btn-sm btn-outline-danger rounded-pill px-3"
               >
                 <i className="fa-solid fa-trash-can me-2"></i>
@@ -75,6 +77,7 @@ function CartPage() {
                     <img src={item.thumbnail} alt={item.title} />
                   </div>
                 </div>
+
                 <div className="col-8 col-md-9">
                   <div className="d-flex justify-content-between align-items-start">
                     <div>
@@ -83,6 +86,7 @@ function CartPage() {
                       <span className="cart-product-price">
                         ${item.price.toFixed(2)}
                       </span>
+
                       <p className="cart-product-shipping">
                         {item.shippingInformation}
                       </p>
@@ -150,12 +154,14 @@ function CartPage() {
           <div className="cart-summary">
             <h5 className="fw-bold mb-4">Order Summary</h5>
 
+            {/* Subtotal */}
             <div className="d-flex justify-content-between mb-3">
               <span className="text-secondary">Subtotal</span>
 
               <span className="fw-semibold">${cartTotal.toFixed(2)}</span>
             </div>
 
+            {/* Shipping */}
             <div className="d-flex justify-content-between mb-3">
               <span className="text-secondary">Shipping</span>
 
@@ -164,31 +170,35 @@ function CartPage() {
 
             <hr />
 
+            {/* Final Total */}
             <div className="d-flex justify-content-between align-items-center mb-4">
               <span className="fw-bold">Total</span>
 
               <span className="cart-grand-total">${cartTotal.toFixed(2)}</span>
             </div>
 
-            <button className="cart-checkout-btn">
+            <NavLink
+              to="/checkout"
+              className="cart-checkout-btn d-block text-center text-decoration-none"
+            >
               Proceed to Checkout
               <i className="fa-solid fa-arrow-right ms-2"></i>
-            </button>
+            </NavLink>
           </div>
         </div>
       </div>
+
+      {/* Confirm Modal */}
       <ConfirmModal
-  show={showModal}
-  onClose={() => setShowModal(false)}
-  onConfirm={() => {
-    emptyCart();
-    setShowModal(false);
-    
-  }}
-  title='Products in Cart'
-/>
+        show={showModal}
+        onClose={() => setShowModal(false)}
+        onConfirm={() => {
+          emptyCart();
+          setShowModal(false);
+        }}
+        title="Products in Cart"
+      />
     </div>
-    
   );
 }
 

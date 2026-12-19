@@ -21,7 +21,7 @@ function ProductsCard({ product }) {
           <div className="card-img-overlay rounded-0 product-overlay d-flex align-items-center justify-content-center">
             <ul className="list-unstyled">
               <li>
-                <span
+                <button
                   className="btn btn-success text-white"
                   onClick={() => {
                     toggleFavorite(product);
@@ -40,7 +40,7 @@ function ProductsCard({ product }) {
                         : "far fa-heart"
                     }
                   />
-                </span>
+                </button>
               </li>
               <li>
                 <NavLink
@@ -51,7 +51,7 @@ function ProductsCard({ product }) {
                 </NavLink>
               </li>
               <li>
-                <span
+                <button
                   className="btn btn-success text-white mt-2"
                   onClick={() => {
                     addItem(product);
@@ -59,7 +59,7 @@ function ProductsCard({ product }) {
                   }}
                 >
                   <i className="fas fa-cart-plus" />
-                </span>
+                </button>
               </li>
             </ul>
           </div>

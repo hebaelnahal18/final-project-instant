@@ -1,0 +1,9 @@
+.product-gallery .swiper-button-next,
+.product-gallery .swiper-button-prev {
+  color: #59ab6e !important;
+}
+
+.product-gallery .swiper-button-next:hover,
+.product-gallery .swiper-button-prev:hover {
+  color: #3d8050 !important;
+}

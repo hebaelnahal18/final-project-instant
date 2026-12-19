@@ -93,7 +93,7 @@ function ProductsPage() {
 
       {!loading && !error && products.length > 0 && (
         <div className="container py-5">
-          <div className="col-lg-12">
+          
             <div className="row">
 
               {/* Categories */}
@@ -173,7 +173,7 @@ function ProductsPage() {
               />
             )}
           </div>
-        </div>
+        
       )}
     </>
   );
