@@ -1,4 +1,4 @@
-import { NavLink, useParams } from "react-router";
+import {  useParams } from "react-router";
 import { useProducts } from "../Hooks/ProductsProvider";
 import { useFavorites } from "../Hooks/FavoritesProvider";
 import Loading from "../Pages/Loading";
@@ -7,6 +7,7 @@ import toast from "react-hot-toast";
 import { useCart } from "react-use-cart";
 import ProductsCard from "../Components/ProductsCard";
 import ProductGallery from "./ProductGallery";
+import BackButton from "../Components/BackButton";
 
 function ProductDetails() {
   const { id } = useParams();
@@ -31,9 +32,7 @@ function ProductDetails() {
       {!loading && !error && !product && (
         <div className="container text-center py-5">
           <h3>Product Not Found</h3>
-          <NavLink to="/products" className="btn btn-success mt-3">
-            Back to Products
-          </NavLink>
+          <BackButton title="Products" />
         </div>
       )}
 
@@ -140,14 +139,7 @@ function ProductDetails() {
                         </button>
                       </div>
                     </div>
-
-                    {/* Back Button */}
-                    <NavLink
-                      to="/products"
-                      className="mt-4 px-5 py-3 fw-semibold zay-text"
-                    >
-                      ← Back to Products
-                    </NavLink>
+                    <BackButton title="Products" />
                   </div>
                 </div>
               </div>

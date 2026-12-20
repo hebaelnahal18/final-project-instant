@@ -1,4 +1,4 @@
-import { NavLink } from "react-router";
+import BackButton from "../Components/BackButton";
 
 function Error({ error, onRetry }) {
   return (
@@ -29,13 +29,8 @@ function Error({ error, onRetry }) {
             Try Again
           </button>
         )}
-        <NavLink
-          to="/"
-          className="btn zay-bg text-white px-4 py-2 rounded-3 fw-semibold"
-        >
-          <i className="fa-solid fa-house me-2"></i>
-          Back to Home
-        </NavLink>
+
+        <BackButton title='Home'/>
       </div>
     </div>
   );

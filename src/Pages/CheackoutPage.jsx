@@ -3,6 +3,7 @@ import { NavLink } from "react-router";
 import { useCart } from "react-use-cart";
 import toast from "react-hot-toast";
 import EmptyCart from "../Components/EmptyCart";
+import BackButton from "../Components/BackButton";
 
 const initialForm = {
   fullName: "",
@@ -377,9 +378,8 @@ function CheckoutPage() {
               >
                 Place Order
               </button>
-              <NavLink to="/cart" className="btn btn-link w-100 mt-2 zay-text">
-                ← Back to cart
-              </NavLink>
+              <BackButton title='Cart'/>
+
             </div>
           </div>
         </div>

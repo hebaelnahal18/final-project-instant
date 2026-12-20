@@ -7,7 +7,7 @@ function CategoriesOfMonth() {
   const { products, loading, error } = useProducts();
 
   if (loading) return <Loading />;
-  if (error) return <Error />;
+  if (error) return <Error error={error}/>;
 
   const categories = [
     ...new Set(products.map((product) => product.category)),

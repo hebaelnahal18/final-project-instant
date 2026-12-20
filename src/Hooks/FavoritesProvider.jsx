@@ -6,17 +6,17 @@ function FavoritesProvider({ children }) {
     try {
       return JSON.parse(localStorage.getItem("favorites")) || [];
     } catch (error) {
-        console.error("Failed to load favorites:", error);
-  return [];
+      console.error("Failed to load favorites:", error);
+      return [];
     }
   });
-useEffect(() => {
-  try {
-    localStorage.setItem("favorites", JSON.stringify(favorites));
-  } catch (error) {
-    console.error("Failed to save favorites:", error);
-  }
-}, [favorites]);
+  useEffect(() => {
+    try {
+      localStorage.setItem("favorites", JSON.stringify(favorites));
+    } catch (error) {
+      console.error("Failed to save favorites:", error);
+    }
+  }, [favorites]);
   const toggleFavorite = (product) => {
     setFavorites((prev) => {
       const isExist = prev.some((item) => item.id === product.id);
@@ -24,7 +24,7 @@ useEffect(() => {
         return prev.filter((item) => item.id !== product.id);
       }
       return [...prev, product];
-    })
+    });
   };
   const removeFromFavorit = (id) => {
     setFavorites((prev) =>

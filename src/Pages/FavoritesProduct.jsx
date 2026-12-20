@@ -1,8 +1,9 @@
-import { NavLink } from "react-router";
+
 import { useFavorites } from "../Hooks/FavoritesProvider";
 import { useState } from "react";
 import ConfirmModal from "../Components/ConfirmModel";
 import ProductsCard from "../Components/ProductsCard";
+import BackButton from "../Components/BackButton";
 
 function FavoritesProduct() {
   const [showModal, setShowModal] = useState(false);
@@ -15,13 +16,8 @@ function FavoritesProduct() {
           <p className="text-secondary">
             Start adding products to your favorites!
           </p>
-          <NavLink
-            to="/products"
-            className="btn btn-success mt-3 px-4 rounded-pill"
-          >
-            <i className="fas fa-shopping-bag me-2"></i>
-            Back to Products
-          </NavLink>
+
+          <BackButton title='Products'/>
         </div>
       )}
       {favorites.length > 0 && (
