@@ -1,19 +1,137 @@
-# React + Vite
+# 🛍️ Zay Shop
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive e-commerce web application built with **React** and **Vite**.
 
-Currently, two official plugins are available:
+Users can browse products, filter and sort them, view product details, manage their shopping cart and favorites, and complete checkout with form validation and discount coupons.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**This project was developed as my graduation project.**
 
-## React Compiler
+<!-- Add your deployed project link here -->
+<!-- **Live Demo:** https://your-project.vercel.app -->
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## ✨ Features
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+- **Shop Page:** Browse products with category filtering, sorting (Featured, A–Z, Price), and pagination.
+- **Quick Search:** Search for products directly from the navigation bar.
+- **Product Details:** View product information, image gallery using Swiper, ratings, stock availability, and related products.
+- **Shopping Cart:** Add, remove, and update product quantities with persistent cart data.
+- **Favorites:** Save and manage favorite products using localStorage.
+- **Checkout:** Complete checkout with form validation, discount coupons, and an order summary.
+- **Order Confirmation:** Display a confirmation screen and save orders in localStorage.
+- **Customer Reviews:** Dedicated page for customer reviews.
+- **Home Page:** Banner carousel, featured products, and categories of the month.
+- **About & Contact:** Dedicated About and Contact pages.
+- **404 Page:** Custom not-found page.
+- **Lazy Loading:** Lazy-loaded routes for improved loading performance.
+- **Toast Notifications:** Instant feedback for cart and favorites actions.
+- **Responsive Design:** Optimized for desktop, tablet, and mobile devices.
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Area | Technologies |
+|---|---|
+| Framework | React 19, Vite |
+| Routing | React Router 7 |
+| Data Fetching | Axios |
+| Cart Management | react-use-cart |
+| UI & Styling | Bootstrap 5, Font Awesome |
+| Image Gallery | Swiper |
+| Pagination | react-paginate |
+| Notifications | react-hot-toast |
+| Scroll to Top | react-scroll-to-top |
+| Tooling | ESLint, React Compiler |
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18 or later
+- npm
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/hebaelnahal18/final-project-instant.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd final-project-instant
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open the local URL provided in your terminal (usually `http://localhost:5173`).
+
+### Environment Variables
+
+The project reads the API base URL from the `.env` file in the project root, which is already included in this repository so the project runs without extra setup:
+
+```env
+VITE_API_URL=https://dummyjson.com
+```
+
+The project uses DummyJSON as its public API data source. This file contains only a public URL and no private credentials.
+
+### Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build in `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
+
+## 📡 Data Source
+
+Product data, categories, and reviews are fetched from the free [DummyJSON API](https://dummyjson.com).
+
+The shopping cart, favorites, and orders are stored in the browser using `localStorage`.
+
+**Note:** This project does not use a custom backend or database.
+
+## 📁 Project Structure
+
+```text
+src/
+├── About/        About page sections
+├── Components/   Reusable components
+├── Contact/      Contact page sections
+├── Data/         Axios instance and API configuration
+├── Hooks/        Context providers and custom hooks
+├── Home/         Banner, featured products, categories
+├── Layout/       Navbar, top bar, and footer
+├── Pages/        Main application pages
+├── Products/     Product details and image gallery
+└── Styles/       Page-specific CSS files
+```
+
+## 📝 Notes
+
+- **Payment:** Checkout is for demonstration purposes only. No real payments are processed, and no card information is collected.
+- **Discount Coupons:** Coupons are validated on the client side for demonstration purposes. Try `ENG` or `HEBA` at checkout.
+- **Storage:** Cart, favorites, and order data are stored locally in the browser.
+
+## 🙏 Credits
+
+- **UI Template:** [Zay Shop eCommerce](https://templatemo.com/tm-559-zay-shop) by [TemplateMo](https://templatemo.com).
+- **Product Data:** [DummyJSON](https://dummyjson.com).
+
+## 👩‍💻 Author
+
+**Heba Elnahal**
+
+- GitHub: [@hebaelnahal18](https://github.com/hebaelnahal18)

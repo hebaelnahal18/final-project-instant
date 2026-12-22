@@ -1,67 +1,139 @@
+import { useState } from "react";
+import toast from "react-hot-toast";
 
+const initialForm = { name: "", email: "", subject: "", message: "" };
+
+function validate(values) {
+  const errors = {};
+  if (values.name.trim().length < 3) {
+    errors.name = "Please enter your name (at least 3 characters)";
+  }
+  if (!/^\S+@\S+\.\S+$/.test(values.email.trim())) {
+    errors.email = "Please enter a valid email address";
+  }
+  if (values.subject.trim().length < 3) {
+    errors.subject = "Please enter a subject (at least 3 characters)";
+  }
+  if (values.message.trim().length < 10) {
+    errors.message = "Your message should be at least 10 characters";
+  }
+  return errors;
+}
 
 function Form() {
+  const [form, setForm] = useState(initialForm);
+  const [errors, setErrors] = useState({});
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    // Clear the error of the field as soon as the user starts fixing it
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: undefined }));
+    }
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    const validationErrors = validate(form);
+    setErrors(validationErrors);
+
+    if (Object.keys(validationErrors).length > 0) {
+      toast.error("Please fix the highlighted fields");
+      return;
+    }
+
+    toast.success("Thank you! Your message has been sent.");
+    setForm(initialForm);
+  };
+
   return (
     <div>
       <div className="container py-5">
-  <div className="row py-5">
-    <form className="col-md-9 m-auto" method="post" role="form">
-      <div className="row">
-        <div className="form-group col-md-6 mb-3">
-          <label htmlFor="name">Name</label>
-          <input
-            type="text"
-            className="form-control mt-1"
-            id="name"
-            name="name"
-            placeholder="Name"
-          />
-        </div>
-        <div className="form-group col-md-6 mb-3">
-          <label htmlFor="email">Email</label>
-          <input
-            type="email"
-            className="form-control mt-1"
-            id="email"
-            name="email"
-            placeholder="Email"
-          />
-        </div>
-      </div>
-      <div className="mb-3">
-        <label htmlFor="subject">Subject</label>
-        <input
-          type="text"
-          className="form-control mt-1"
-          id="subject"
-          name="subject"
-          placeholder="Subject"
-        />
-      </div>
-      <div className="mb-3">
-        <label htmlFor="message">Message</label>
-        <textarea
-          className="form-control mt-1"
-          id="message"
-          name="message"
-          placeholder="Message"
-          rows={8}
-          defaultValue={""}
-        />
-      </div>
-      <div className="row">
-        <div className="col text-end mt-2">
-          <button type="submit" className="btn btn-success btn-lg px-3">
-            Let’s Talk
-          </button>
-        </div>
-      </div>
-    </form>
-  </div>
-</div>
+        <div className="row py-5">
+          <form
+            className="col-md-9 m-auto"
+            onSubmit={handleSubmit}
+            noValidate
+          >
+            <div className="row">
+              <div className="form-group col-md-6 mb-3">
+                <label htmlFor="name">Name</label>
+                <input
+                  type="text"
+                  className={`form-control mt-1 ${errors.name ? "is-invalid" : ""}`}
+                  id="name"
+                  name="name"
+                  placeholder="Name"
+                  value={form.name}
+                  onChange={handleChange}
+                />
+                {errors.name && (
+                  <div className="invalid-feedback">{errors.name}</div>
+                )}
+              </div>
+              <div className="form-group col-md-6 mb-3">
+                <label htmlFor="email">Email</label>
+                <input
+                  type="email"
+                  className={`form-control mt-1 ${errors.email ? "is-invalid" : ""}`}
+                  id="email"
+                  name="email"
+                  placeholder="Email"
+                  value={form.email}
+                  onChange={handleChange}
+                />
+                {errors.email && (
+                  <div className="invalid-feedback">{errors.email}</div>
+                )}
+              </div>
+            </div>
 
+            <div className="mb-3">
+              <label htmlFor="subject">Subject</label>
+              <input
+                type="text"
+                className={`form-control mt-1 ${errors.subject ? "is-invalid" : ""}`}
+                id="subject"
+                name="subject"
+                placeholder="Subject"
+                value={form.subject}
+                onChange={handleChange}
+              />
+              {errors.subject && (
+                <div className="invalid-feedback">{errors.subject}</div>
+              )}
+            </div>
+
+            <div className="mb-3">
+              <label htmlFor="message">Message</label>
+              <textarea
+                className={`form-control mt-1 ${errors.message ? "is-invalid" : ""}`}
+                id="message"
+                name="message"
+                placeholder="Message"
+                rows={8}
+                value={form.message}
+                onChange={handleChange}
+              />
+              {errors.message && (
+                <div className="invalid-feedback">{errors.message}</div>
+              )}
+            </div>
+
+            <div className="row">
+              <div className="col text-end mt-2">
+                <button type="submit" className="btn btn-success btn-lg px-3">
+                  Let’s Talk
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
     </div>
-  )
+  );
 }
 
-export default Form
+export default Form;

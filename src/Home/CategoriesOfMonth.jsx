@@ -31,7 +31,7 @@ function CategoriesOfMonth() {
             );
             return (
               <div className="col-12 col-md-4 p-5 mt-3" key={category}>
-                <NavLink to={`/products`}>
+                <NavLink to={`/products?category=${encodeURIComponent(category)}`}>
                   <img
                     src={categoryProducts[0].thumbnail}
                     className="rounded-circle img-fluid border"
@@ -42,7 +42,7 @@ function CategoriesOfMonth() {
                   {category.charAt(0).toUpperCase() + category.slice(1)}
                 </h2>
                 <p className="text-center">
-                  <NavLink className="btn btn-success" to="/products">
+                  <NavLink className="btn btn-success"  to={`/products?category=${encodeURIComponent(category)}`}>
                     Go Shop
                   </NavLink>
                 </p>
