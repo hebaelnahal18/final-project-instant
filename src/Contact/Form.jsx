@@ -77,10 +77,11 @@ function Form() {
     <div>
       <div className="container py-5">
         <div className="row py-5">
+          <h2 className="zay-text text-center mb-5">We'd Love to Hear From You</h2>
           <form className="col-md-9 m-auto" onSubmit={handleSubmit} noValidate>
             <div className="row">
               <div className="form-group col-md-6 mb-3">
-                <label htmlFor="name">Name</label>
+                <label htmlFor="name">Name:</label>
                 <input
                   type="text"
                   className={`form-control mt-1 ${errors.name ? "is-invalid" : ""}`}
