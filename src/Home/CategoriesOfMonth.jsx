@@ -7,7 +7,7 @@ function CategoriesOfMonth() {
   const { products, loading, error } = useProducts();
 
   if (loading) return <Loading />;
-  if (error) return <Error error={error}/>;
+  if (error) return <Error error={error} />;
 
   const categories = [
     ...new Set(products.map((product) => product.category)),
@@ -19,8 +19,9 @@ function CategoriesOfMonth() {
           <div className="col-lg-6 m-auto">
             <h1 className="h1">Categories of The Month</h1>
             <p>
-              Excepteur sint occaecat cupidatat non proident, sunt in culpa qui
-              officia deserunt mollit anim id est laborum.
+              Discover our most popular categories and explore a wide range of
+              products. Find everything you need, from fashion and beauty to
+              furniture and fragrances, all in one place.
             </p>
           </div>
         </div>
@@ -31,7 +32,9 @@ function CategoriesOfMonth() {
             );
             return (
               <div className="col-12 col-md-4 p-5 mt-3" key={category}>
-                <NavLink to={`/products?category=${encodeURIComponent(category)}`}>
+                <NavLink
+                  to={`/products?category=${encodeURIComponent(category)}`}
+                >
                   <img
                     src={categoryProducts[0].thumbnail}
                     className="rounded-circle img-fluid border"
@@ -42,7 +45,10 @@ function CategoriesOfMonth() {
                   {category.charAt(0).toUpperCase() + category.slice(1)}
                 </h2>
                 <p className="text-center">
-                  <NavLink className="btn btn-success"  to={`/products?category=${encodeURIComponent(category)}`}>
+                  <NavLink
+                    className="btn btn-success"
+                    to={`/products?category=${encodeURIComponent(category)}`}
+                  >
                     Go Shop
                   </NavLink>
                 </p>

@@ -4,6 +4,7 @@ import { useCart } from "react-use-cart";
 import toast from "react-hot-toast";
 import EmptyCart from "../Components/EmptyCart";
 import BackButton from "../Components/BackButton";
+import emailjs from "@emailjs/browser";
 
 const initialForm = {
   fullName: "",
@@ -22,9 +23,9 @@ function validate(values) {
   if (!/^\S+@\S+\.\S+$/.test(values.email.trim())) {
     errors.email = "Please enter a valid email address";
   }
-if (!/^[0-9+\s-]{8,15}$/.test(values.phone.trim())) {
-  errors.phone = "Please enter a valid Phone number";
-}
+  if (!/^[0-9+\s-]{8,15}$/.test(values.phone.trim())) {
+    errors.phone = "Please enter a valid Phone number";
+  }
   if (values.address.trim().length < 5) {
     errors.address = "Please enter your full address";
   }
@@ -66,6 +67,7 @@ function CheckoutPage() {
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
   const [order, setOrder] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   // Coupon States
   const [coupon, setCoupon] = useState("");
@@ -91,7 +93,7 @@ function CheckoutPage() {
     } else {
       setDiscount(0);
       setCouponMessage("Invalid coupon code!");
-       toast.error("Invalid coupon code!");
+      toast.error("Invalid coupon code!");
     }
   }
 
@@ -116,11 +118,14 @@ function CheckoutPage() {
     }
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+
+    if (loading) return;
 
     const validationErrors = validate(form);
     setErrors(validationErrors);
+
     if (Object.keys(validationErrors).length > 0) {
       toast.error("Please fix the highlighted fields");
       return;
@@ -129,7 +134,7 @@ function CheckoutPage() {
     const newOrder = {
       id: `ZAY-${Date.now().toString().slice(-6)}`,
       date: new Date().toISOString(),
-      customer: form,
+      customer: { ...form },
       items: items.map(({ id, title, price, quantity, thumbnail }) => ({
         id,
         title,
@@ -137,12 +142,52 @@ function CheckoutPage() {
         quantity,
         thumbnail,
       })),
-      total: finalTotal,
+      subtotal: cartTotal,
       discount,
+      discountAmount,
       couponCode: discount > 0 ? coupon.trim().toUpperCase() : null,
+      total: finalTotal,
+    };
+
+    // Format products for the email
+    const orderItems = newOrder.items
+      .map(
+        (item) =>
+          `${item.title} | Quantity: ${item.quantity} | Price: $${item.price} | Total: $${(item.price * item.quantity).toFixed(2)}`,
+      )
+      .join("\n\n");
+
+    const templateParams = {
+      order_id: newOrder.id,
+      order_date: new Date().toLocaleString(),
+      customer_name: form.fullName,
+      customer_email: form.email,
+      customer_phone: form.phone,
+      customer_address: form.address,
+      customer_city: form.city,
+      order_items: orderItems,
+      subtotal: cartTotal.toFixed(2),
+      discount: `${discount}% (-$${discountAmount.toFixed(2)})`,
+      coupon_code: newOrder.couponCode || "No coupon",
+      total: finalTotal.toFixed(2),
+      payment_method:
+        form.payment === "cod" ? "Cash on Delivery" : "Online Payment (Demo)",
     };
 
     try {
+      setLoading(true);
+
+      // Send order email
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_ORDER_TEMPLATE_ID,
+        templateParams,
+        {
+          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        },
+      );
+
+      // Save order locally after successful email
       const saved = JSON.parse(localStorage.getItem("orders") || "[]");
       const orders = Array.isArray(saved) ? saved : [];
 
@@ -150,10 +195,15 @@ function CheckoutPage() {
 
       setOrder(newOrder);
       emptyCart();
+
+      toast.success("Your order has been placed successfully!");
+
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (error) {
-      console.error("Failed to save order:", error);
-      toast.error("Something went wrong. Please try again.");
+      console.error("Order submission failed:", error);
+      toast.error("Failed to place order. Please try again.");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -375,11 +425,19 @@ function CheckoutPage() {
               <button
                 type="submit"
                 className="btn btn-success w-100 rounded-pill py-3 fw-semibold"
+                disabled={loading}
               >
-                Place Order
+                {loading ? (
+                  <>
+                    <span className="spinner-border spinner-border-sm me-2"></span>
+                    Sending Order...
+                  </>
+                ) : (
+                  "Place Order"
+                )}
               </button>
-              <BackButton title='Cart'/>
 
+              <BackButton title="Cart" />
             </div>
           </div>
         </div>
