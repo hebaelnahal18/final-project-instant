@@ -6,8 +6,7 @@ Users can browse products, filter and sort them, view product details, manage th
 
 **This project was developed as my graduation project.**
 
-<!-- Add your deployed project link here -->
-<!-- **Live Demo:** https://your-project.vercel.app -->
+**Live Demo:** https://zay-shop-heba.vercel.app
 
 ## ✨ Features
 
@@ -31,14 +30,15 @@ Users can browse products, filter and sort them, view product details, manage th
 
 | Area | Technologies |
 |---|---|
-| Framework | React 19, Vite |
+| Framework | React 19, Vite 8 |
 | Routing | React Router 7 |
 | Data Fetching | Axios |
+| State Management | React Context API |
 | Cart Management | react-use-cart |
 | UI & Styling | Bootstrap 5, Font Awesome |
 | Image Gallery | Swiper |
 | Pagination | react-paginate |
-| Emails | EmailJS (`@emailjs/browser`) |
+| Emails | EmailJS |
 | Notifications | react-hot-toast |
 | Scroll to Top | react-scroll-to-top |
 | Tooling | ESLint, React Compiler |
@@ -47,7 +47,7 @@ Users can browse products, filter and sort them, view product details, manage th
 
 ### Prerequisites
 
-- Node.js 18 or later
+-  Node.js 20.19+ or 22.12+
 - npm
 
 ### Installation
